@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Knowledge Hub | FinFreeIndia</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1a436b;
+      --accent: #0d9488;
+      --accent-soft: #e6f7f5;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --highlight: #fef9c3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: #5eead4;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-link:hover {
+      color: #fff;
+    }
+
+    .btn-cta {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-cta:hover {
+      background: #0f766e;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 2.75rem 1.5rem 2.25rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3.5vw, 2.35rem);
+      margin-bottom: 0.6rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 1.5rem;
+      color: #cbd5e1;
+      font-size: 1rem;
+    }
+
+    /* Search & Filter Controls */
+    .controls {
+      max-width: 1040px;
+      margin: -1.35rem auto 1.5rem;
+      padding: 0 1rem;
+    }
+
+    .control-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 4px 16px rgba(15, 41, 66, 0.06);
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.85rem;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill.active,
+    .pill:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Main Content */
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+    }
+
+    .category-section {
+      margin-bottom: 2.25rem;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .category-header h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* Accordion Cards */
+    details.kb-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      scroll-margin-top: 84px;
+    }
+
+    details.kb-item:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    details.kb-item[open] {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.08);
+    }
+
+    details.kb-item.targeted {
+      animation: flashHighlight 2.2s ease;
+    }
+
+    @keyframes flashHighlight {
+      0% { background-color: var(--highlight); }
+      100% { background-color: var(--card); }
+    }
+
+    summary {
+      list-style: none;
+      padding: 1rem 1.2rem;
+      font-weight: 600;
+      font-size: 1.02rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.5rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .chevron {
+      font-size: 0.9rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details[open] .chevron {
+      transform: rotate(180deg);
+      color: var(--accent);
+    }
+
+    .kb-content {
+      padding: 0.25rem 1.25rem 1.25rem;
+      border-top: 1px solid #f1f5f9;
+      color: #334155;
+      font-size: 0.96rem;
+    }
+
+    .kb-content p {
+      margin-top: 0.75rem;
+    }
+
+    .kb-content ul,
+    .kb-content ol {
+      margin: 0.65rem 0 0.65rem 1.35rem;
+    }
+
+    .kb-content li {
+      margin-bottom: 0.4rem;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      margin-top: 0.85rem;
+      font-size: 0.93rem;
+      color: #0f3d39;
+    }
+
+    .callout-warn {
+      background: #fffbeb;
+      border-left: 4px solid #f59e0b;
+      padding: 0.8rem 1rem;
+      border-radius: 6px;
+      margin-top: 0.85rem;
+      font-size: 0.93rem;
+      color: #78350f;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Mini Interactive Calculators inside Accordions */
+    .calc-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-top: 0.9rem;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.6rem;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .calc-field input {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    .calc-result {
+      margin-top: 0.8rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    /* Item Footer & Copy Deep Link */
+    .item-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.82rem;
+    }
+
+    .copy-link-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .copy-link-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .inline-cta {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .inline-cta:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #cbd5e1;
+      padding: 2.25rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-top a {
+      color: #5eead4;
+      text-decoration: none;
+    }
+
+    .disclaimers p {
+      margin-bottom: 0.5rem;
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="https://www.finfreeindia.com/" class="brand">FinFree<span>India</span> Knowledge Hub</a>
+      <div class="nav-actions">
+        <a href="https://www.finfreeindia.com/" class="nav-link">← Main Site</a>
+        <a href="tel:+919494471548" class="nav-link">+91 9494471548</a>
+        <a href="https://adithyanarisipilli.github.io/adithyawealth/" target="_blank" rel="noopener" class="btn-cta">Start Onboarding →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Client Financial Knowledge Hub</h1>
+    <p>Click any topic below to expand practical guides on Financial Freedom, SWP, Mutual Funds, Health Insurance, and Term Protection.</p>
+  </section>
+
+  <!-- Search & Category Filter -->
+  <div class="controls">
+    <div class="control-box">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search topics (e.g., SWP, Regular vs Direct, Waiting Period, Ombudsman, SIP)..." />
+        <button type="button" class="btn-secondary" id="expandAllBtn">Expand All</button>
+        <button type="button" class="btn-secondary" id="collapseAllBtn">Collapse All</button>
+      </div>
+      <div class="filter-pills" id="filterPills">
+        <button type="button" class="pill active" data-filter="all">All Topics</button>
+        <button type="button" class="pill" data-filter="freedom">Financial Freedom &amp; SWP</button>
+        <button type="button" class="pill" data-filter="mf">Mutual Funds &amp; Markets</button>
+        <button type="button" class="pill" data-filter="health">Health Insurance</button>
+        <button type="button" class="pill" data-filter="term">Term Insurance &amp; Debt</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="knowledgeContainer">
+
+    <!-- SECTION 1: FINANCIAL FREEDOM & SWP -->
+    <section class="category-section" data-category="freedom">
+      <div class="category-header">
+        <h2>1. Financial Freedom &amp; SWP</h2>
+        <span class="badge">Core Philosophy</span>
+      </div>
+
+      <details id="financial-freedom" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Core Concept</span>
+            <span>What is Financial Freedom? (Not Worrying About Money)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p><strong>Financial freedom means not having to worry about money</strong>—when your investments generate a continuous income stream that covers your living expenses, making work a choice rather than a necessity.</p>
+          <ul>
+            <li><strong>True Freedom:</strong> If someone else decides when you must be at work, what you wear, and how you behave, you do not yet own your time.</li>
+            <li><strong>Ownership Over Renting Time:</strong> You rarely build lasting wealth merely by renting out your time; you build it by owning productive assets (equity/businesses) via diversified vehicles like mutual funds.</li>
+            <li><strong>The 200x Monthly Expense Benchmark (at ~6% annual withdrawal):</strong>
+              <ul>
+                <li><strong>₹50,000/month expenses:</strong> Target corpus of roughly <strong>₹1 Crore</strong>.</li>
+                <li><strong>₹1,00,000/month expenses:</strong> Target corpus of roughly <strong>₹2 Crore</strong>.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="callout">
+            <strong>Order of Financial Freedom:</strong> Always complete <strong>Risk Planning</strong> (Health Insurance + Term Insurance) first before starting aggressive <strong>Investment Planning (SIPs)</strong>.
+          </div>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="financial-freedom">Copy Direct Link (#financial-freedom)</button>
+            <a href="https://adithyanarisipilli.github.io/adithyawealth/" target="_blank" rel="noopener" class="inline-cta">Start Your Financial Freedom Plan →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="swp-explained" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Monthly Income</span>
+            <span>How SWP (Systematic Withdrawal Plan) Works &amp; 10-Year Illustration</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>A <strong>Systematic Withdrawal Plan (SWP)</strong> allows you to withdraw a fixed amount regularly (such as monthly) from your mutual fund corpus while the remaining balance stays invested and continues compounding.</p>
+          <ul>
+            <li><strong>Psychological Benefit:</strong> One of the biggest objectives of an SWP is peace of mind—you don’t have to check market movements daily once your cash flow is automated.</li>
+            <li><strong>Illustrative 10-Year Projection (₹1 Crore Corpus, ₹50,000/month = ₹6 Lakhs/year withdrawal, ~12% illustrative return):</strong></li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Year End</th>
+                  <th>Initial Corpus (₹)</th>
+                  <th>Cumulative Withdrawn (₹)</th>
+                  <th>Cumulative Returns (₹)</th>
+                  <th>Closing Portfolio Value (₹)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>2026</td><td>1,00,00,000</td><td>6,00,000</td><td>11,67,675</td><td>1,05,67,675</td></tr>
+                <tr><td>2027</td><td>1,00,00,000</td><td>12,00,000</td><td>24,03,471</td><td>1,12,03,471</td></tr>
+                <tr><td>2028</td><td>1,00,00,000</td><td>18,00,000</td><td>37,15,563</td><td>1,19,15,563</td></tr>
+                <tr><td>2029</td><td>1,00,00,000</td><td>24,00,000</td><td>51,13,106</td><td>1,27,13,106</td></tr>
+                <tr><td>2030</td><td>1,00,00,000</td><td>30,00,000</td><td>66,06,353</td><td>1,34,06,353</td></tr>
+                <tr><td>2031</td><td>1,00,00,000</td><td>36,00,000</td><td>82,06,791</td><td>1,46,06,791</td></tr>
+                <tr><td>2032</td><td>1,00,00,000</td><td>42,00,000</td><td>99,27,281</td><td>1,57,27,281</td></tr>
+                <tr><td>2033</td><td>1,00,00,000</td><td>48,00,000</td><td>1,17,82,230</td><td>1,69,82,230</td></tr>
+                <tr><td>2034</td><td>1,00,00,000</td><td>54,00,000</td><td>1,37,87,772</td><td>1,83,87,772</td></tr>
+                <tr><td>2035</td><td>1,00,00,000</td><td>60,00,000</td><td>1,59,61,980</td><td>1,99,61,980</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="calc-box">
+            <strong>Quick SWP Illustrator</strong>
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label>Corpus (₹)</label>
+                <input type="number" id="swpCorpus" value="10000000" step="100000" />
+              </div>
+              <div class="calc-field">
+                <label>Monthly Withdrawal (₹)</label>
+                <input type="number" id="swpMonthly" value="50000" step="5000" />
+              </div>
+              <div class="calc-field">
+                <label>Expected Annual Return (%)</label>
+                <input type="number" id="swpRate" value="12" step="0.5" />
+              </div>
+              <div class="calc-field">
+                <label>Years</label>
+                <input type="number" id="swpYears" value="10" min="1" max="50" />
+              </div>
+            </div>
+            <div class="calc-result" id="swpOutput">Calculating...</div>
+          </div>
+
+          <div class="callout-warn">
+            <strong>Important Note:</strong> Mutual fund returns are market-linked and not guaranteed. Actual outcomes depend on market sequence-of-returns, expense ratios, exit loads, and applicable capital gains taxes.
+          </div>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="swp-explained">Copy Direct Link (#swp-explained)</button>
+            <a href="https://adithyanarisipilli.github.io/adithyawealth/" target="_blank" rel="noopener" class="inline-cta">Plan Your SWP Corpus →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="sip-stepup" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Goal Saving</span>
+            <span>What is SIP &amp; The 15% Annual Step-Up Rule</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p><strong>SIP is not stocks or equity</strong>—SIP stands for <em>Systematic Investment Plan</em>, which simply means disciplined <strong>monthly saving toward a specific life goal</strong> (children’s education, home, marriage, car, or retirement).</p>
+          <ul>
+            <li><strong>Invest the Right Amount, Not Just a "Comfortable" Amount:</strong> Calculate what your goal actually requires rather than picking an arbitrary small figure.</li>
+            <li><strong>Diversify Across Overall Assets:</strong> Don’t over-complicate a ₹10,000 SIP across 10 funds. Think of diversification at your total net-worth level (for example, ₹4 Cr in mutual funds out of ₹10 Cr total assets).</li>
+            <li><strong>The 15% Step-Up Example:</strong> Suppose you earn <strong>₹1,00,000/month</strong> and invest <strong>₹50,000/month</strong> in SIPs. When your salary rises by 15% next year to <strong>₹1,15,000/month</strong>, increase your SIP by 15% (<strong>+₹7,500</strong>) and still keep the remaining <strong>+₹7,500</strong> to upgrade your lifestyle.</li>
+          </ul>
+
+          <div class="calc-box">
+            <strong>Quick Step-Up SIP Estimator</strong>
+            <div class="calc-grid">
+              <div class="calc-field">
+                <label>Starting Monthly SIP (₹)</label>
+                <input type="number" id="sipAmount" value="25000" step="1000" />
+              </div>
+              <div class="calc-field">
+                <label>Annual Step-Up (%)</label>
+                <input type="number" id="sipStepUp" value="15" step="1" />
+              </div>
+              <div class="calc-field">
+                <label>Expected Return (% p.a.)</label>
+                <input type="number" id="sipRate" value="12" step="0.5" />
+              </div>
+              <div class="calc-field">
+                <label>Tenure (Years)</label>
+                <input type="number" id="sipYears" value="15" min="1" max="40" />
+              </div>
+            </div>
+            <div class="calc-result" id="sipOutput">Calculating...</div>
+          </div>
+
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="sip-stepup">Copy Direct Link (#sip-stepup)</button>
+            <a href="https://adithyanarisipilli.github.io/adithyawealth/" target="_blank" rel="noopener" class="inline-cta">Start a Goal-Based SIP →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="nominee-will" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Estate Hygiene</span>
+            <span>Nominee vs. Will, MITRA Portal &amp; Family Readiness</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <ul>
+            <li><strong>A Nominee is Only a Legal Caretaker:</strong> Many investors assume adding a nominee transfers final ownership. Legally, a nominee is a trustee/guardian who receives the funds on behalf of legal heirs—<strong>everyone should write a clear Will</strong>.</li>
+            <li><strong>The Family Readiness Test:</strong> Ask yourself: <em>"If I don’t wake up tomorrow, can my family easily understand and manage all my assets?"</em> If the answer isn't a clear yes, simplify and document your holdings.</li>
+            <li><strong>MITRA Portal:</strong> Use SEBI/RTA-supported initiatives like the <strong>MITRA platform</strong> to help trace inactive or unclaimed mutual fund folios across family members.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="nominee-will">Copy Direct Link (#nominee-will)</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: MUTUAL FUNDS & MARKETS -->
+    <section class="category-section" data-category="mf">
+      <div class="category-header">
+        <h2>2. Mutual Funds &amp; Market Discipline</h2>
+        <span class="badge">Wealth Creation</span>
+      </div>
+
+      <details id="india-growth" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Macro Thesis</span>
+            <span>Why Invest in India? (GDP Trajectory &amp; MF Industry Potential)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p><strong>Markets ultimately follow corporate earnings and economic growth.</strong> India’s demographic advantage—a large young working population—drives more jobs, higher spending, stronger demand, and long-term GDP expansion.</p>
+          <ul>
+            <li><strong>India’s GDP Milestones:</strong>
+              <ul>
+                <li><strong>1982:</strong> $125 Billion</li>
+                <li><strong>2016:</strong> $2 Trillion</li>
+                <li><strong>2024:</strong> ~$4 Trillion</li>
+                <li><strong>2035 (Projected):</strong> ~$10 Trillion ("Golden Age")</li>
+                <li><strong>2047 (Projected):</strong> ~$25 Trillion</li>
+                <li><em>Historical Doubling Pace:</em> Roughly every <strong>8 years</strong> in USD terms (and every <strong>6 years</strong> in INR terms).</li>
+              </ul>
+            </li>
+            <li><strong>Mutual Fund Penetration Headroom:</strong> India’s MF industry is currently around <strong>20% of GDP (~$800B)</strong> compared to <strong>50%–150%</strong> in developed global markets. Even at 40% of a $10T economy over the next decade, the industry has massive structural runway.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="india-growth">Copy Direct Link (#india-growth)</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="regular-vs-direct" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Guidance Value</span>
+            <span>Regular vs. Direct Mutual Funds: Why Behavioral Coaching Matters</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>Choosing between Direct and Regular plans isn’t just about a 0.3%–0.4% difference in Total Expense Ratio (TER)—it is about <strong>investor behavior and reaching your actual financial goal</strong>.</p>
+          <ul>
+            <li><strong>Even Champions Need a Coach:</strong> Just as top athletes like Virat Kohli still work with coaches to spot blind spots, an advisor brings objectivity when managing your life savings.</li>
+            <li><strong>Managing Emotions During Crashes (COVID-19 Example):</strong> When markets fell <strong>35%–40%</strong> in early 2020, many DIY investors panicked after watching sensational online videos and sold at the bottom. Guided investors who stayed disciplined and bought the dip saw strong recoveries over the next 2 years.</li>
+            <li><strong>Avoiding Recency Bias &amp; Redemption Confusion:</strong> Social media trends constantly chase yesterday's winners (US tech, Japan, or hot sectors). Even if you buy based on a video today, who guides you on <em>which fund to redeem first, tax harvesting, and asset rebalancing</em> 10 years later?</li>
+            <li><strong>SEBI Data on Investor Churn:</strong> SEBI studies show roughly <strong>70%</strong> of mutual fund transactions happen within 3 years and <strong>90%</strong> of investors switch funds within 5 years—destroying compounding.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="regular-vs-direct">Copy Direct Link (#regular-vs-direct)</button>
+            <a href="https://adithyanarisipilli.github.io/adithyawealth/" target="_blank" rel="noopener" class="inline-cta">Work With an MFD →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="investor-mistakes" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Discipline</span>
+            <span>3 Common Mutual Fund Mistakes &amp; Market Psychology</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>As Charlie Munger said: <em>"Take a simple idea and take it seriously."</em> Few investors build lasting wealth in equities because investing is an emotional game where human nature pushes us to buy high and sell low.</p>
+          <ol>
+            <li><strong>Chasing Only Last 3 Years' Returns:</strong> Yesterday's top-performing category is often tomorrow's laggard.</li>
+            <li><strong>Over-Diversifying Across 10–20 Funds:</strong> Holding too many overlapping schemes dilutes focus without reducing market risk.</li>
+            <li><strong>Heavy Bets on Sectoral/Thematic Funds:</strong> Sector funds are cyclical and high-risk—when you enter and exit matters dramatically.</li>
+          </ol>
+          <div class="callout">
+            <strong>Contrarian Rules of Thumb:</strong> Become cautious when an asset surges <strong>100%+</strong> quickly or compounds at <strong>40%+ CAGR for 5 years</strong>. Conversely, start evaluating opportunities constructively when quality markets fall <strong>50%+</strong> or deliver flat returns for a decade (while remembering rare exceptions like Japan’s multi-decade stagnation).
+          </div>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="investor-mistakes">Copy Direct Link (#investor-mistakes)</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="dry-powder" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Tactical Strategy</span>
+            <span>Dry Powder Strategy (Deploying Cash in Market Corrections)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>Markets experience negative phases almost every year. Keeping around <strong>10% of your portfolio in liquid/cash reserves ("dry powder")</strong> turns market corrections into opportunities rather than panic events.</p>
+          <ul>
+            <li><strong>Tranche 1 (25% of cash):</strong> Deploy when the market falls <strong>15%</strong> from its peak.</li>
+            <li><strong>Tranche 2 (35% of cash):</strong> Deploy when the market falls <strong>20%</strong> from its peak.</li>
+            <li><strong>Tranche 3 (40% of cash):</strong> Deploy when the market falls <strong>25%</strong> from its peak.</li>
+          </ul>
+          <p><em>Liquidity Advantage:</em> One of the biggest strengths of open-ended mutual funds (especially liquid/overnight funds for dry powder) is easy liquidity compared to locked-in physical assets.</p>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="dry-powder">Copy Direct Link (#dry-powder)</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="mf-regulation" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Safety &amp; Structure</span>
+            <span>How Mutual Funds Are Regulated in India (SEBI, CDSL, CAMS/KFintech)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>Your mutual fund units are held in strictly regulated, segregated accounts—not on a distributor’s personal balance sheet:</p>
+          <ul>
+            <li><strong>Government of India &rarr; Ministry of Finance &rarr; SEBI</strong> (Securities and Exchange Board of India) regulates all mutual funds, AMCs, and distributors.</li>
+            <li><strong>Where Your Units Are Recorded:</strong>
+              <ul>
+                <li><strong>CDSL / NSDL:</strong> If you hold mutual fund units in <strong>Demat</strong> form.</li>
+                <li><strong>RTAs (CAMS / KFintech):</strong> If you hold units in <strong>Statement of Account (SoA / Non-Demat)</strong> form.</li>
+              </ul>
+            </li>
+            <li><strong>Nominal vs. Real Return:</strong> Always evaluate returns after adjusting for inflation and taxes (<em>Real Return = Nominal Return &minus; Inflation</em>).</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="mf-regulation">Copy Direct Link (#mf-regulation)</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 3: HEALTH INSURANCE -->
+    <section class="category-section" data-category="health">
+      <div class="category-header">
+        <h2>3. Health Insurance</h2>
+        <span class="badge">First Line of Defense</span>
+      </div>
+
+      <details id="health-insurance" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Protection First</span>
+            <span>Why Health Insurance Comes Before Investing (14% Medical Inflation)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p><strong>"There is no second chance in insurance."</strong> You cannot buy health insurance after being admitted to a hospital, and insurers underwrite policies only when you are healthy.</p>
+          <ul>
+            <li><strong>One Hospitalization Can Wipe Out Years of SIPs:</strong> If you save ₹50,000/month for 2 years, you accumulate ~₹12–14 lakhs. A single major accident or critical illness costing ₹25 lakhs wipes out your entire savings overnight.</li>
+            <li><strong>14% Hospital Inflation:</strong> Medical costs in India rise roughly twice as fast as general inflation, making large covers (₹25L, ₹50L, or ₹1 Cr+) essential.</li>
+            <li><strong>Land/Assets Aren't Liquid at Midnight:</strong> Even if you own crores worth of real estate, you cannot sell a plot at 2:00 AM during an emergency surgery—health insurance provides immediate cashless liquidity.</li>
+            <li><strong>Whom to Cover:</strong> Cover everyone you consider family and are financially obligated to support.</li>
+            <li><strong>Best Gift for Children &amp; NRIs:</strong> Buying health insurance for children early locks in insurability for their 80–90 year lifespan. Similarly, NRIs planning to retire in India should secure Indian health cover early before age-related conditions arise.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="health-insurance">Copy Direct Link (#health-insurance)</button>
+            <a href="https://www.finfreeindia.com/health-protection" target="_blank" rel="noopener" class="inline-cta">Check Health Protection Options →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="health-waiting-periods" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Policy Rules</span>
+            <span>Waiting Periods, Full Disclosure &amp; The 5-Year Moratorium Rule</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>According to IRDAI data, roughly <strong>89%</strong> of health claims are settled—most of the ~11% rejections happen due to misunderstandings around waiting periods or non-disclosure:</p>
+          <ul>
+            <li><strong>Initial 30-Day Waiting Period:</strong> For any brand-new policy, illnesses are not covered during the first 30 days (accidents are covered from Day 1).</li>
+            <li><strong>Specific / Postponable Illness Waiting Period (Typically 2 Years):</strong> Planned procedures like <em>cataract, sinus surgery, kidney stones, and gall bladder stones</em> have a standard 2-year waiting period.</li>
+            <li><strong>Pre-Existing Diseases (PEDs) &amp; Honest Disclosure:</strong> Always disclose conditions like diabetes or high blood pressure upfront. If you hide diabetes or BP, future complications linked to them (such as cardiac or eyesight issues) can also be denied.</li>
+            <li><strong>5-Year Moratorium Period:</strong> Once you complete <strong>5 continuous years</strong> of health insurance coverage (including renewals/porting), insurers cannot reject claims on grounds of non-disclosure unless proven fraud is established.</li>
+            <li><strong>Grace Period &amp; Porting:</strong> Never miss your renewal—even with a 1-month grace period, keeping renewals on time protects continuity. When porting to a new insurer, always declare existing PEDs clearly.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="health-waiting-periods">Copy Direct Link (#health-waiting-periods)</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="health-features-checklist" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Policy Checklist</span>
+            <span>Key Policy Features to Check &amp; Pricing Rules (IRDAI)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <ul>
+            <li><strong>What Strong Comprehensive Plans Offer (e.g., Optima Secure benchmarks):</strong>
+              <ul>
+                <li><strong>Room Rent Category:</strong> No room-rent capping ("Any room category") so proportionate deductions don't cut your claim.</li>
+                <li><strong>Pre &amp; Post Hospitalization:</strong> 60 days pre-hospitalization and 180 days post-hospitalization expenses.</li>
+                <li><strong>Day-Care Treatments:</strong> Modern procedures not requiring 24-hour admission (cataract, dialysis, chemotherapy).</li>
+                <li><strong>Bonus / Multiplier Benefits:</strong> Features like 2X coverage from Day 1, AYUSH treatment coverage, and dependent child coverage up to age 25.</li>
+              </ul>
+            </li>
+            <li><strong>IRDAI Same-Price Rule:</strong> Under IRDAI norms, the base premium for the exact same policy is identical online and offline—beware of anyone promising unauthorized "discounts." Choose an advisor who stands by you during hospitalization and claims.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="health-features-checklist">Copy Direct Link (#health-features-checklist)</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="claim-ombudsman" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Claim Support</span>
+            <span>What to Do If a Genuine Health Claim Is Rejected (Grievance &amp; Ombudsman)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>If all disclosures were truthful and a valid claim is still wrongly rejected, follow this formal 3-step escalation ladder:</p>
+          <ol>
+            <li><strong>Step 1 — Insurer Grievance Redressal Officer (GRO):</strong> Send a written email with all medical records and policy documents to the insurer’s Grievance Cell. They are required to respond within <strong>15 days</strong>.</li>
+            <li><strong>Step 2 — Insurance Ombudsman (Zero Fee):</strong> If unresolved or unsatisfactory after 15–30 days, file a complaint with the <strong>Insurance Ombudsman</strong>. There is <strong>no fee</strong>, no lawyer is required, and genuine policyholder cases frequently receive favorable awards.
+              <ul>
+                <li><em>Hyderabad Ombudsman Office:</em> Office of the Insurance Ombudsman, 6-2-46, 1st Floor, "Moin Court", Lane opp. Hyundai Showroom, A.C. Guards, Lakdi-Ka-Pool, Hyderabad – 500004.</li>
+              </ul>
+            </li>
+            <li><strong>Step 3 — Consumer Court:</strong> For claims exceeding the Insurance Ombudsman’s pecuniary limit, approach the appropriate Consumer Disputes Redressal Commission.</li>
+          </ol>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="claim-ombudsman">Copy Direct Link (#claim-ombudsman)</button>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 4: TERM INSURANCE & SMART DEBT -->
+    <section class="category-section" data-category="term">
+      <div class="category-header">
+        <h2>4. Term Insurance &amp; Smart Debt Rules</h2>
+        <span class="badge">Income &amp; Liability Protection</span>
+      </div>
+
+      <details id="term-insurance" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Pure Protection</span>
+            <span>Term Insurance: Never Mix Insurance and Investment</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p><strong>Insurance means protection (risk cover), not investment.</strong> When you mix insurance and investment, you end up neither adequately insured nor earning wealth-beating returns.</p>
+          <ul>
+            <li><strong>Why Pure Term Cover Wins:</strong> Many people hesitate thinking <em>"If I survive, the term premium is gone."</em> Term insurance is meant to protect your family if an untimely tragedy strikes tomorrow—just like a 21-year-old breadwinner whose parents invested their life savings in his education.</li>
+            <li><strong>Avoid Traditional Savings-Cum-Insurance Plans for Wealth Building:</strong> Whole life, endowment, money-back policies, and high-charge ULIPs lock money at low yields with inadequate life cover. Keep term insurance separate and invest the balance in mutual funds.</li>
+            <li><strong>Term Cover vs. Home Mortgage Insurance:</strong> Standalone term insurance is significantly more cost-effective and flexible than bank-bundled home loan protection plans.</li>
+            <li><strong>Outgrowing Your Term Cover:</strong> As your SIP corpus compounds over 15–20 years and surpasses your family’s financial needs, you become self-insured.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="term-insurance">Copy Direct Link (#term-insurance)</button>
+            <a href="https://www.finfreeindia.com/health-protection" target="_blank" rel="noopener" class="inline-cta">Calculate Your Term Cover →</a>
+          </div>
+        </div>
+      </details>
+
+      <details id="term-rules" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Underwriting &amp; Clauses</span>
+            <span>Eligibility, 3-Year Moratorium &amp; Important Term Policy Clauses</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <ul>
+            <li><strong>Income-Based Eligibility:</strong> Unlike health insurance (where you can pick any sum insured), term cover is underwritten based on documented income (typically 15x–25x annual income for salaried/self-employed taxpayers). Take the maximum eligible cover early.</li>
+            <li><strong>Choose a Reputed Insurer &amp; Yearly Mode:</strong> Pick an established insurer with a strong claim-settlement track record and clear force-majeure/disaster coverage, and pay premiums <strong>annually</strong> so policies never lapse accidentally.</li>
+            <li><strong>3-Year Moratorium (Section 45):</strong> Under Indian insurance law, no life/term policy can be called into question on any ground after <strong>3 years</strong> from policy issuance or revival.</li>
+            <li><strong>12-Month Suicide Clause:</strong> Standard term policies cover death due to suicide if it occurs after <strong>12 months</strong> from policy inception or revival.</li>
+          </ul>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="term-rules">Copy Direct Link (#term-rules)</button>
+          </div>
+        </div>
+      </details>
+
+      <details id="good-vs-bad-debt" class="kb-item">
+        <summary>
+          <div class="summary-left">
+            <span class="tag">Debt Hygiene</span>
+            <span>Good Debt vs. Bad Debt (The 15% Interest Rule)</span>
+          </div>
+          <span class="chevron">▼</span>
+        </summary>
+        <div class="kb-content">
+          <p>Not all EMIs are bad—what matters is whether the loan builds an appreciating asset/earning power or finances lifestyle consumption at high interest:</p>
+          <ul>
+            <li><strong>Good Debt (Asset / Capability Building):</strong>
+              <ul>
+                <li><strong>Education Loan:</strong> Builds earning capacity (and gives students personal accountability).</li>
+                <li><strong>Home Loan:</strong> Builds a long-term asset at relatively lower interest rates (pair it with a low-cost standalone term policy rather than expensive loan insurance).</li>
+              </ul>
+            </li>
+            <li><strong>Bad Debt (High-Cost Consumption &gt; 12% Interest):</strong> Financing foreign vacations, luxury phones, or revolving credit card balances.</li>
+          </ul>
+          <div class="callout-warn">
+            <strong>Golden Rule on High-Interest Debt:</strong> If you carry any debt costing more than <strong>15% p.a.</strong>, sell investments to clear it immediately—otherwise reverse compounding works against you faster than most investments can grow.
+          </div>
+          <div class="item-footer">
+            <button type="button" class="copy-link-btn" data-hash="good-vs-bad-debt">Copy Direct Link (#good-vs-bad-debt)</button>
+          </div>
+        </div>
+      </details>
+
+    </section>
+  </main>
+
+  <!-- Footer & Compliance Disclaimers -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <strong>FinFreeIndia</strong> — Helping Every Indian Buy Back Their Time Through Financial Freedom.
+        </div>
+        <div>
+          <a href="mailto:narisipilliadithya1010@gmail.com">narisipilliadithya1010@gmail.com</a> &nbsp;|&nbsp;
+          <a href="tel:+919494471548">+91 9494471548</a>
+        </div>
+      </div>
+      <div class="disclaimers">
+        <p><strong>Mutual Fund Disclaimer:</strong> Mutual Fund investments are subject to market risks. Please read all scheme-related documents (SID, SAI, and KIM) carefully before investing. Past performance or illustrative calculators do not guarantee future returns.</p>
+        <p><strong>Insurance Disclaimer:</strong> Health and Term Insurance are subject to underwriting, policy terms, waiting periods, exclusions, and conditions. Please read the sales brochure, Customer Information Sheet (CIS), and policy wording carefully before purchasing.</p>
+        <p>&copy; FinFreeIndia. For investor education and awareness purposes.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Scripts: Deep-Link Auto-Open, Search, Filter & Calculators -->
+  <script>
+    // 1. Auto-open accordion matching URL #hash (works on load and hashchange)
+    function openTargetAccordion() {
+      const hash = window.location.hash ? window.location.hash.substring(1) : "";
+      if (!hash) return;
+
+      const target = document.getElementById(hash);
+      if (target && target.tagName.toLowerCase() === "details") {
+        // Ensure parent category is visible if filtered
+        const parentSection = target.closest(".category-section");
+        if (parentSection) parentSection.classList.remove("hidden");
+        target.classList.remove("hidden");
+
+        target.open = true;
+        target.classList.remove("targeted");
+        void target.offsetWidth; // trigger reflow for animation
+        target.classList.add("targeted");
+
+        setTimeout(() => {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", openTargetAccordion);
+    window.addEventListener("hashchange", openTargetAccordion);
+
+    // 2. Category Filter Pills
+    const pills = document.querySelectorAll(".pill");
+    const sections = document.querySelectorAll(".category-section");
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+
+        const filter = pill.dataset.filter;
+        sections.forEach((sec) => {
+          if (filter === "all" || sec.dataset.category === filter) {
+            sec.classList.remove("hidden");
+          } else {
+            sec.classList.add("hidden");
+          }
+        });
+      });
+    });
+
+    // 3. Live Keyword Search
+    const searchInput = document.getElementById("searchInput");
+    const allDetails = document.querySelectorAll("details.kb-item");
+
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+
+      // Reset pills to "All" while searching
+      if (q) {
+        pills.forEach((p) => p.classList.toggle("active", p.dataset.filter === "all"));
+        sections.forEach((s) => s.classList.remove("hidden"));
+      }
+
+      allDetails.forEach((item) => {
+        const text = item.textContent.toLowerCase();
+        const match = !q || text.includes(q);
+        item.classList.toggle("hidden", !match);
+        if (q && match) item.open = true;
+      });
+
+      sections.forEach((sec) => {
+        const visibleItems = sec.querySelectorAll("details.kb-item:not(.hidden)");
+        sec.classList.toggle("hidden", visibleItems.length === 0);
+      });
+    });
+
+    // 4. Expand All / Collapse All
+    document.getElementById("expandAllBtn").addEventListener("click", () => {
+      allDetails.forEach((d) => {
+        if (!d.classList.contains("hidden")) d.open = true;
+      });
+    });
+
+    document.getElementById("collapseAllBtn").addEventListener("click", () => {
+      allDetails.forEach((d) => (d.open = false));
+    });
+
+    // 5. Copy Direct Deep-Link Button
+    document.querySelectorAll(".copy-link-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const hash = btn.dataset.hash;
+        const url = `${window.location.origin}${window.location.pathname}#${hash}`;
+        navigator.clipboard.writeText(url).then(() => {
+          const original = btn.textContent;
+          btn.textContent = "Copied Link!";
+          setTimeout(() => (btn.textContent = original), 1600);
+        });
+      });
+    });
+
+    // 6. Format INR Helper
+    function formatINR(num) {
+      if (num >= 10000000) return "₹" + (num / 10000000).toFixed(2) + " Cr";
+      if (num >= 100000) return "₹" + (num / 100000).toFixed(2) + " Lakhs";
+      return "₹" + Math.round(num).toLocaleString("en-IN");
+    }
+
+    // 7. Interactive SWP Calculator
+    function updateSWP() {
+      const corpus = parseFloat(document.getElementById("swpCorpus").value) || 0;
+      const monthly = parseFloat(document.getElementById("swpMonthly").value) || 0;
+      const rate = (parseFloat(document.getElementById("swpRate").value) || 0) / 100;
+      const years = parseInt(document.getElementById("swpYears").value) || 1;
+
+      const monthlyRate = Math.pow(1 + rate, 1 / 12) - 1;
+      let balance = corpus;
+      let totalWithdrawn = 0;
+
+      for (let m = 1; m <= years * 12; m++) {
+        balance = balance * (1 + monthlyRate) - monthly;
+        totalWithdrawn += monthly;
+        if (balance <= 0) {
+          balance = 0;
+          break;
+        }
+      }
+
+      document.getElementById("swpOutput").innerHTML =
+        `Total Withdrawn: <span>${formatINR(totalWithdrawn)}</span> &nbsp;|&nbsp; Estimated Closing Value: <span>${formatINR(balance)}</span>`;
+    }
+
+    ["swpCorpus", "swpMonthly", "swpRate", "swpYears"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateSWP);
+    });
+    updateSWP();
+
+    // 8. Interactive Step-Up SIP Calculator
+    function updateSIP() {
+      let sip = parseFloat(document.getElementById("sipAmount").value) || 0;
+      const stepUp = (parseFloat(document.getElementById("sipStepUp").value) || 0) / 100;
+      const rate = (parseFloat(document.getElementById("sipRate").value) || 0) / 100;
+      const years = parseInt(document.getElementById("sipYears").value) || 1;
+
+      const monthlyRate = rate / 12;
+      let value = 0;
+      let invested = 0;
+
+      for (let y = 1; y <= years; y++) {
+        for (let m = 1; m <= 12; m++) {
+          value = (value + sip) * (1 + monthlyRate);
+          invested += sip;
+        }
+        sip = sip * (1 + stepUp);
+      }
+
+      document.getElementById("sipOutput").innerHTML =
+        `Total Invested: <span>${formatINR(invested)}</span> &nbsp;|&nbsp; Estimated Wealth: <span>${formatINR(value)}</span>`;
+    }
+
+    ["sipAmount", "sipStepUp", "sipRate", "sipYears"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", updateSIP);
+    });
+    updateSIP();
+  </script>
+</body>
+</html>
